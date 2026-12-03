@@ -1,26 +1,437 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   KLARFALL Design Tokens
+   --------------------------------------------------------------------------
+   Markenfarben laut Brand-Briefing. Wo die reine Markenfarbe den WCAG-AA-
+   Kontrast für Fließtext (4.5:1) verfehlt (#496BFF auf Weiß ≈ 4.35:1),
+   gibt es eine "-strong"-Variante für Text und Buttons.
+   ========================================================================== */
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  /* Flächen */
+  --background: #f8f9fc;
+  --foreground: #1a1f2e; /* dunkles Anthrazit */
+  --surface: #ffffff;
+  --surface-2: #f3f5fa;
+  --surface-3: #eceff6;
+  --card: #ffffff;
+  --card-foreground: #1a1f2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1f2e;
+
+  /* Marke */
+  --primary: #14213d; /* Mitternachtsblau */
+  --primary-foreground: #ffffff;
+  --brand: #496bff; /* elektrisches Blau */
+  --brand-strong: #3554f0; /* AA-sicher auf hellen Flächen (5.7:1) */
+  --brand-soft: #eef1ff;
+  --brand-solid: #3554f0; /* gefüllte Flächen mit weißer Schrift (5.7:1) */
+  --brand-foreground: #ffffff;
+
+  /* shadcn-Semantik */
+  --secondary: #eef1f7;
+  --secondary-foreground: #14213d;
+  --muted: #f1f3f8;
+  --muted-foreground: #5e6678; /* kühles Grau, 5.6:1 auf Hintergrund */
+  --accent: #f0f2f8;
+  --accent-foreground: #14213d;
+
+  /* Status */
+  --success: #10b981;
+  --success-strong: #047857;
+  --success-soft: #e8f8f1;
+  --warning: #f59e0b;
+  --warning-strong: #b45309;
+  --warning-soft: #fdf4e3;
+  --destructive: #e5534b; /* dezentes Korallrot */
+  --destructive-strong: #c2372f;
+  --destructive-soft: #fdeeec;
+  --info: #496bff;
+
+  --border: #e3e7ef;
+  --border-strong: #d3d9e5;
+  --input: #dbe0ea;
+  --ring: #496bff;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1f2e;
+  --sidebar-border: #e8ebf2;
+
+  /* Schatten */
+  --shadow-xs: 0 1px 2px rgb(20 33 61 / 0.05);
+  --shadow-sm: 0 1px 2px rgb(20 33 61 / 0.04), 0 2px 8px -2px rgb(20 33 61 / 0.06);
+  --shadow-md: 0 1px 2px rgb(20 33 61 / 0.04), 0 8px 24px -8px rgb(20 33 61 / 0.12);
+  --shadow-lg: 0 2px 4px rgb(20 33 61 / 0.04), 0 24px 48px -16px rgb(20 33 61 / 0.22);
+  --shadow-glow: 0 0 0 1px rgb(73 107 255 / 0.18), 0 8px 32px -8px rgb(73 107 255 / 0.35);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
+
+  /* Verläufe */
+  --gradient-brand: linear-gradient(135deg, #38d6ff 0%, #496bff 52%, #5b4dff 100%);
+  --gradient-ink: linear-gradient(160deg, #1b2a4d 0%, #14213d 55%, #0c1428 100%);
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #070b16;
+  --foreground: #e7eaf3;
+  --surface: #0c1220;
+  --surface-2: #111829;
+  --surface-3: #172034;
+  --card: #0c1220;
+  --card-foreground: #e7eaf3;
+  --popover: #0f1626;
+  --popover-foreground: #e7eaf3;
+
+  --primary: #eef1f9;
+  --primary-foreground: #0b1226;
+  --brand: #6e8bff;
+  --brand-strong: #8ca3ff;
+  --brand-soft: rgb(110 139 255 / 0.13);
+  --brand-solid: #4462f5; /* weiße Schrift 4.9:1 */
+  --brand-foreground: #ffffff;
+
+  --secondary: #151d30;
+  --secondary-foreground: #e7eaf3;
+  --muted: #121a2b;
+  --muted-foreground: #8e97ad;
+  --accent: #161f33;
+  --accent-foreground: #e7eaf3;
+
+  --success: #34d399;
+  --success-strong: #4ade9f;
+  --success-soft: rgb(52 211 153 / 0.12);
+  --warning: #fbbf24;
+  --warning-strong: #fcc95a;
+  --warning-soft: rgb(251 191 36 / 0.12);
+  --destructive: #f2776f;
+  --destructive-strong: #ff958e;
+  --destructive-soft: rgb(242 119 111 / 0.13);
+  --info: #6e8bff;
+
+  --border: #1b2336;
+  --border-strong: #263049;
+  --input: #222c43;
+  --ring: #6e8bff;
+
+  --sidebar: #090e1b;
+  --sidebar-foreground: #e7eaf3;
+  --sidebar-border: #161e30;
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35), 0 2px 8px -2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 28px -10px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 56px -16px rgb(0 0 0 / 0.75);
+  --shadow-glow: 0 0 0 1px rgb(110 139 255 / 0.25), 0 8px 36px -8px rgb(110 139 255 / 0.45);
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.04);
+
+  --gradient-ink: linear-gradient(160deg, #131c34 0%, #0d152a 55%, #090f1f 100%);
+
+  color-scheme: dark;
 }
 
 @theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-solid: var(--brand-solid);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-success-strong: var(--success-strong);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-soft: var(--warning-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-strong: var(--destructive-strong);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-glow: var(--shadow-glow);
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-aurora: aurora 18s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 1.8s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  @keyframes aurora {
+    0% { transform: translate3d(-6%, -4%, 0) scale(1); }
+    50% { transform: translate3d(4%, 6%, 0) scale(1.08); }
+    100% { transform: translate3d(8%, -2%, 0) scale(0.96); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(73 107 255 / 0.35); }
+    70% { box-shadow: 0 0 0 10px rgb(73 107 255 / 0); }
+    100% { box-shadow: 0 0 0 0 rgb(73 107 255 / 0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    /* Fokus nie unter Kopfzeile oder Bottom-Navigation verstecken (WCAG 2.4.11) */
+    scroll-padding-top: calc(5rem + env(safe-area-inset-top));
+    scroll-padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-bottom: 1.5rem;
+    }
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overscroll-behavior-y: none;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply tracking-tight text-balance;
+  }
+  p {
+    @apply text-pretty;
+  }
+  ::selection {
+    background: rgb(73 107 255 / 0.22);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  /* Scrollbar dezent */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+  }
+}
+
+@layer utilities {
+  .surface {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm), var(--highlight);
+  }
+  .surface-raised {
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md), var(--highlight);
+  }
+  .text-gradient-brand {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-brand {
+    background-image: var(--gradient-brand);
+  }
+  .bg-gradient-ink {
+    background-image: var(--gradient-ink);
+  }
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--border) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 40%, transparent);
+  }
+  .mask-radial {
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      var(--surface-3) 0%,
+      var(--surface-2) 40%,
+      var(--surface-3) 80%
+    );
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  /* Native Anmutung: kein Text-Markieren/Kontextmenü auf Navigationselementen */
+  .touch-chrome {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* ==========================================================================
+   Seitenübergänge (React <ViewTransition>) – dezent, schnell
+   ========================================================================== */
+::view-transition-old(.page-fade) {
+  animation: 140ms var(--ease-out-quint, ease-out) both vt-fade-out;
+}
+::view-transition-new(.page-fade) {
+  animation: 260ms cubic-bezier(0.22, 1, 0.36, 1) both vt-fade-in;
+}
+@keyframes vt-fade-out {
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+/* Theme-Wechsel: kreisförmige Enthüllung (Easter Egg #8) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html.theme-transition::view-transition-new(root) {
+  animation: theme-reveal 620ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+  to { clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 50%)); }
+}
+
+/* ==========================================================================
+   Easter Egg #4: Blueprint-Modus (außerhalb von Eingabefeldern „blueprint“ tippen)
+   ========================================================================== */
+html[data-secret="blueprint"] body {
+  background-color: #0b2a5b;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+html[data-secret="blueprint"] {
+  --background: #0b2a5b;
+  --foreground: #e6f0ff;
+  --card: rgb(11 42 91 / 0.65);
+  --surface: rgb(11 42 91 / 0.65);
+  --surface-2: rgb(255 255 255 / 0.05);
+  --surface-3: rgb(255 255 255 / 0.08);
+  --popover: #0d3270;
+  --popover-foreground: #e6f0ff;
+  --card-foreground: #e6f0ff;
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: #a9c4ef;
+  --accent: rgb(255 255 255 / 0.08);
+  --accent-foreground: #ffffff;
+  --border: rgb(169 196 239 / 0.35);
+  --border-strong: rgb(169 196 239 / 0.5);
+  --brand: #7fd4ff;
+  --brand-strong: #a6e3ff;
+  --brand-soft: rgb(127 212 255 / 0.14);
+  --primary: #e6f0ff;
+  --primary-foreground: #0b2a5b;
+  --sidebar: rgb(8 32 72 / 0.8);
+  --sidebar-border: rgb(169 196 239 / 0.3);
+  --secondary: rgb(255 255 255 / 0.08);
+  --secondary-foreground: #e6f0ff;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --highlight: none;
+  color-scheme: dark;
+}
+html[data-secret="blueprint"] .surface,
+html[data-secret="blueprint"] .surface-raised {
+  border-style: dashed;
+}
+html[data-secret="blueprint"] h1,
+html[data-secret="blueprint"] h2,
+html[data-secret="blueprint"] h3 {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================================================
+   Barrierearm: Bewegungen reduzieren
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }
